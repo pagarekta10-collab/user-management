@@ -1,0 +1,28 @@
+<div class="form-wrap">
+  <h2>{{ isEdit ? 'Edit User' : 'Add User' }}</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <mat-form-field appearance="fill">
+      <mat-label>Username</mat-label>
+      <input matInput formControlName="username" required>
+      <mat-error *ngIf="form.get('username')?.invalid">Username is required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" required>
+      <mat-error *ngIf="form.get('email')?.invalid">Valid email required</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="fill">
+      <mat-label>Job Role</mat-label>
+      <mat-select formControlName="jobRole">
+        <mat-option value="tech">Tech</mat-option>
+        <mat-option value="id">ID</mat-option>
+        <mat-option value="gd">GD</mat-option>
+        <mat-option value="qa">QA</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" type="submit">{{ isEdit ? 'Save' : 'Create' }}</button>
+  </form>
+</div>

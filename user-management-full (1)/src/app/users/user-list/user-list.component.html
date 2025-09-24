@@ -1,0 +1,25 @@
+<div class="users">
+  <div class="header">
+    <h2>Users</h2>
+    <button mat-raised-button color="primary" (click)="addUser()">Add User</button>
+  </div>
+
+  <div *ngIf="(loading$ | async)">Loading...</div>
+
+  <table mat-table [dataSource]="users$ | async" class="mat-elevation-z8" *ngIf="(users$ | async) as users">
+    <thead>
+      <tr><th>Username</th><th>Email</th><th>Job Role</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{u.username}}</td>
+        <td>{{u.email}}</td>
+        <td>{{u['job-role']}}</td>
+        <td>
+          <button mat-button (click)="editUser(u.id)">Edit</button>
+          <button mat-button color="warn" (click)="deleteUser(u.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,10 @@
+Files created in src/app (declare these components and providers in your AppModule when you run this project):
+
+- AppComponent (src/app/app.component.ts)
+- LoginComponent (src/app/auth/login/login.component.ts)
+- UserListComponent (src/app/users/user-list/user-list.component.ts)
+- UserFormComponent (src/app/users/user-form/user-form.component.ts)
+- AuthService (src/app/core/auth.service.ts)
+- AuthGuard (src/app/core/auth.guard.ts)
+- UserService (src/app/services/user.service.ts)
+- NgRx store files (src/app/store/users/*)
